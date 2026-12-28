@@ -1,0 +1,10 @@
+node_modules/
+dist/
+.angular/
+.vscode/
+.idea/
+.git
+.gitignore
+GUIDE_FRONTEND.md
+Dockerfile
+.dockerignore
