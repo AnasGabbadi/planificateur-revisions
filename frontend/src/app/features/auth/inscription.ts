@@ -7,7 +7,6 @@ import { AuthService } from '../../core/auth.service';
   selector: 'app-inscription',
   imports: [ReactiveFormsModule],
   templateUrl: './inscription.html',
-  styleUrl: './inscription.scss',
 })
 export class Inscription {
   private authService = inject(AuthService);

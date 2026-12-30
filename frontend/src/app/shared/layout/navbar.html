@@ -1,0 +1,59 @@
+<nav
+  class="navbar navbar-expand-lg bg-primary"
+  data-bs-theme="dark"
+  aria-label="Navigation principale"
+>
+  <div class="container">
+    <a class="navbar-brand fw-semibold" routerLink="/" (click)="replierMenu(menu, bouton)">
+      <i class="bi bi-calendar-check me-2" aria-hidden="true"></i>Planificateur de révisions
+    </a>
+
+    <button
+      #bouton
+      class="navbar-toggler"
+      type="button"
+      data-bs-toggle="collapse"
+      data-bs-target="#menu-principal"
+      aria-controls="menu-principal"
+      aria-expanded="false"
+      aria-label="Ouvrir ou fermer le menu"
+    >
+      <span class="navbar-toggler-icon"></span>
+    </button>
+
+    <div #menu id="menu-principal" class="collapse navbar-collapse">
+      <ul class="navbar-nav me-auto">
+        @for (lien of liens; track lien.route) {
+          <li class="nav-item">
+            @if (lien.disponible) {
+              <a
+                class="nav-link"
+                [routerLink]="lien.route"
+                routerLinkActive="active fw-semibold"
+                [routerLinkActiveOptions]="{ exact: lien.route === '/' }"
+                ariaCurrentWhenActive="page"
+                (click)="replierMenu(menu, bouton)"
+                >{{ lien.libelle }}</a
+              >
+            } @else {
+              <a class="nav-link disabled" role="link" aria-disabled="true">{{ lien.libelle }}</a>
+            }
+          </li>
+        }
+      </ul>
+
+      <div class="d-flex flex-column flex-lg-row gap-2 mt-3 mt-lg-0">
+        <a
+          class="btn btn-light"
+          routerLink="/inscription"
+          routerLinkActive="active"
+          ariaCurrentWhenActive="page"
+          (click)="replierMenu(menu, bouton)"
+          >Créer un compte</a
+        >
+        <!-- US2 : à activer quand la page de connexion existera -->
+        <button type="button" class="btn btn-outline-light" disabled>Se connecter</button>
+      </div>
+    </div>
+  </div>
+</nav>

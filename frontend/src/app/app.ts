@@ -1,23 +1,9 @@
-﻿import { Component, inject, signal } from '@angular/core';
-import { RouterOutlet } from '@angular/router';
-import { HealthService } from './core/health.service';
+import { Component } from '@angular/core';
+import { MainLayout } from './shared/layout/main-layout';
 
 @Component({
   selector: 'app-root',
-  imports: [RouterOutlet],
-  template: `
-    <h1>Planificateur de révisions</h1>
-    <p>Backend : {{ status() }}</p>
-    <router-outlet />
-  `
+  imports: [MainLayout],
+  template: `<app-main-layout />`,
 })
-export class App {
-  status = signal('vérification…');
-
-  constructor() {
-    inject(HealthService).check().subscribe({
-      next: r => this.status.set(r.status),
-      error: () => this.status.set('injoignable')
-    });
-  }
-}
+export class App {}
