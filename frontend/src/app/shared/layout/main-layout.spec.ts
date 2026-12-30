@@ -20,6 +20,12 @@ describe('MainLayout', () => {
     await fixture.whenStable();
   });
 
+  it('assemble la navbar, la page courante et le footer', () => {
+    expect(page.querySelector('app-navbar')).toBeTruthy();
+    expect(page.querySelector('main router-outlet')).toBeTruthy();
+    expect(page.querySelector('app-footer')).toBeTruthy();
+  });
+
   it('grise les liens vers les pages qui n’existent pas encore', () => {
     const desactives = [...page.querySelectorAll('.nav-link.disabled')].map((l) => l.textContent);
 
