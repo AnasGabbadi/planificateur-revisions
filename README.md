@@ -1,5 +1,7 @@
 # Planificateur de révisions
 
+[![CI](https://github.com/AnasGabbadi/planificateur-revisions/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/AnasGabbadi/planificateur-revisions/actions/workflows/ci.yml)
+
 Application web qui aide un étudiant à organiser ses révisions : il saisit ses examens, génère un planning, coche les séances faites et suit sa progression.
 
 Projet de fin de module **Développement agile**, réalisé en Scrum en 3 sprints d'une semaine. Remise le **18/01/2027**.
