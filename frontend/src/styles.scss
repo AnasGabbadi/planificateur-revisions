@@ -1,1 +1,25 @@
-/* You can add global styles to this file, and also import other style files */
+// Thème de l'application : modifier les couleurs et la police ici, jamais dans les pages.
+$primary: #2b5c9e;
+$secondary: #5c6773;
+$success: #1b6e3c;
+$danger: #b3261e;
+$police: ('Segoe UI', system-ui, -apple-system, Roboto, 'Helvetica Neue', Arial, sans-serif);
+
+// Les variables du thème remplacent les valeurs par défaut de Bootstrap.
+@use 'bootstrap/scss/bootstrap' with (
+  $primary: $primary,
+  $secondary: $secondary,
+  $success: $success,
+  $danger: $danger,
+  $font-family-sans-serif: $police,
+  // Textes lisibles sur la barre de navigation foncée, même désactivés
+  $navbar-dark-color: rgba(#fff, 0.85),
+  $navbar-dark-disabled-color: rgba(#fff, 0.6)
+);
+@use 'bootstrap-icons/font/bootstrap-icons';
+
+// Card centrée des formulaires (inscription, connexion, examen…)
+.carte-formulaire {
+  max-width: 480px;
+  margin-inline: auto;
+}
