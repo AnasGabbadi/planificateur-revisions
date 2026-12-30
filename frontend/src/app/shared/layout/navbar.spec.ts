@@ -1,3 +1,5 @@
+import { provideHttpClient } from '@angular/common/http';
+import { provideHttpClientTesting } from '@angular/common/http/testing';
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 import { provideRouter } from '@angular/router';
 import { Navbar } from './navbar';
@@ -7,7 +9,10 @@ describe('Navbar', () => {
   let page: HTMLElement;
 
   beforeEach(async () => {
-    TestBed.configureTestingModule({ imports: [Navbar], providers: [provideRouter([])] });
+    TestBed.configureTestingModule({
+      imports: [Navbar],
+      providers: [provideRouter([]), provideHttpClient(), provideHttpClientTesting()],
+    });
     fixture = TestBed.createComponent(Navbar);
     page = fixture.nativeElement;
     await fixture.whenStable();
@@ -27,7 +32,7 @@ describe('Navbar', () => {
     expect(trouver('a', 'Créer un compte')?.getAttribute('href')).toBe('/inscription');
   });
 
-  it('désactive « Se connecter » en attendant la connexion', () => {
-    expect(trouver<HTMLButtonElement>('button', 'Se connecter')?.disabled).toBe(true);
+  it('envoie « Se connecter » vers la page de connexion', () => {
+    expect(trouver('a', 'Se connecter')?.getAttribute('href')).toBe('/connexion');
   });
 });

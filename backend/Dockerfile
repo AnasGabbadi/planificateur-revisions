@@ -1,16 +1,12 @@
 # ---------- Étape 1 : compilation avec Maven ----------
-FROM eclipse-temurin:21-jdk AS build
+FROM maven:3.9-eclipse-temurin-21 AS build
 WORKDIR /app
 
-# Copier d'abord les fichiers Maven pour profiter du cache Docker
-COPY mvnw .
-COPY .mvn .mvn
 COPY pom.xml .
-RUN chmod +x mvnw && ./mvnw dependency:go-offline -B
+RUN mvn dependency:go-offline -B
 
-# Copier le code source puis construire le jar
 COPY src src
-RUN ./mvnw package -DskipTests -B
+RUN mvn package -DskipTests -B
 
 # ---------- Étape 2 : image d'exécution légère ----------
 FROM eclipse-temurin:21-jre
