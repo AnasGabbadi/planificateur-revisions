@@ -4,6 +4,7 @@ import java.util.LinkedHashMap;
 import java.util.Map;
 
 import org.springframework.http.HttpStatus;
+import org.springframework.security.core.AuthenticationException;
 import org.springframework.web.bind.MethodArgumentNotValidException;
 import org.springframework.web.bind.annotation.ExceptionHandler;
 import org.springframework.web.bind.annotation.ResponseStatus;
@@ -18,6 +19,12 @@ public class GestionnaireErreurs {
     @ResponseStatus(HttpStatus.CONFLICT)
     public ErreurResponse emailDejaUtilise(EmailDejaUtiliseException exception) {
         return new ErreurResponse(exception.getMessage(), Map.of());
+    }
+
+    @ExceptionHandler(AuthenticationException.class)
+    @ResponseStatus(HttpStatus.UNAUTHORIZED)
+    public ErreurResponse identifiantsIncorrects(AuthenticationException exception) {
+        return new ErreurResponse("E-mail ou mot de passe incorrect.", Map.of());
     }
 
     @ExceptionHandler(MethodArgumentNotValidException.class)

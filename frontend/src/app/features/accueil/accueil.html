@@ -5,6 +5,10 @@
       Saisissez vos examens, générez votre planning, cochez vos séances terminées et suivez votre
       progression.
     </p>
-    <a class="btn btn-primary btn-lg" routerLink="/inscription">Créer un compte</a>
+    @if (authService.utilisateur()) {
+      <a class="btn btn-primary btn-lg" routerLink="/mon-espace">Mon espace</a>
+    } @else {
+      <a class="btn btn-primary btn-lg" routerLink="/inscription">Créer un compte</a>
+    }
   </div>
 </section>

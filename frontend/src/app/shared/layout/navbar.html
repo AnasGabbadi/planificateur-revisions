@@ -43,16 +43,36 @@
       </ul>
 
       <div class="d-flex flex-column flex-lg-row gap-2 mt-3 mt-lg-0">
-        <a
-          class="btn btn-light"
-          routerLink="/inscription"
-          routerLinkActive="active"
-          ariaCurrentWhenActive="page"
-          (click)="replierMenu(menu, bouton)"
-          >Créer un compte</a
-        >
-        <!-- US2 : à activer quand la page de connexion existera -->
-        <button type="button" class="btn btn-outline-light" disabled>Se connecter</button>
+        @if (authService.utilisateur()) {
+          <a
+            class="btn btn-light"
+            routerLink="/mon-espace"
+            routerLinkActive="active"
+            ariaCurrentWhenActive="page"
+            (click)="replierMenu(menu, bouton)"
+            >Mon espace</a
+          >
+          <button type="button" class="btn btn-outline-light" (click)="deconnecter()">
+            Se déconnecter
+          </button>
+        } @else {
+          <a
+            class="btn btn-light"
+            routerLink="/inscription"
+            routerLinkActive="active"
+            ariaCurrentWhenActive="page"
+            (click)="replierMenu(menu, bouton)"
+            >Créer un compte</a
+          >
+          <a
+            class="btn btn-outline-light"
+            routerLink="/connexion"
+            routerLinkActive="active"
+            ariaCurrentWhenActive="page"
+            (click)="replierMenu(menu, bouton)"
+            >Se connecter</a
+          >
+        }
       </div>
     </div>
   </div>
