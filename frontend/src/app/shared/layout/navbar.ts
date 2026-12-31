@@ -20,7 +20,7 @@ export class Navbar {
 
   liens: LienNavigation[] = [
     { libelle: 'Accueil', route: '/', disponible: true },
-    { libelle: 'Mes examens', route: '/examens', disponible: false },
+    { libelle: 'Mes examens', route: '/examens', disponible: true },
     { libelle: 'Planning', route: '/planning', disponible: false },
     { libelle: 'Progression', route: '/progression', disponible: false },
   ];
