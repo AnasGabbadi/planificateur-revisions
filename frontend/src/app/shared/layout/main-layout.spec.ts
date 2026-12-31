@@ -29,8 +29,7 @@ describe('MainLayout', () => {
   it('grise les liens vers les pages qui n’existent pas encore', () => {
     const desactives = [...page.querySelectorAll('.nav-link.disabled')].map((l) => l.textContent);
 
-    expect(desactives).toEqual(['Mes examens', 'Planning', 'Progression']);
-    expect(page.querySelector('a[href="/inscription"]')).toBeTruthy();
+   expect(desactives).toEqual(['Planning', 'Progression']);    expect(page.querySelector('a[href="/inscription"]')).toBeTruthy();
   });
 
   it('affiche un badge vert quand le backend répond', async () => {
