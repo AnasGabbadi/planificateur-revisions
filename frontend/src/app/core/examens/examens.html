@@ -1,0 +1,91 @@
+<section class="row py-lg-5">
+  <div class="col-lg-8">
+    <h1 class="mb-3">Mes examens</h1>
+
+    <!-- Formulaire d'ajout d'examen -->
+    <div class="card mb-4">
+      <div class="card-header">Ajouter un examen</div>
+      <div class="card-body">
+        <form #examenForm="ngForm" (ngSubmit)="ajouterExamen(examenForm)">
+          <div class="row mb-3">
+            <div class="col-md-6">
+              <label class="form-label">Matière</label>
+              <input type="text" name="matiere" class="form-control" ngModel required
+                     placeholder="Ex: Mathématiques">
+              @if (examenFormMatiereError) {
+                <div class="text-danger small">La matière est obligatoire.</div>
+              }
+            </div>
+            <div class="col-md-6">
+              <label class="form-label">Date</label>
+              <input type="date" name="date" class="form-control" ngModel required
+                     [min]="tomorrow">
+              @if (examenFormDateError) {
+                <div class="text-danger small">La date doit être dans le futur.</div>
+              }
+            </div>
+          </div>
+          <div class="row mb-3">
+            <div class="col-md-6">
+              <label class="form-label">Difficulté</label>
+              <select name="difficulte" class="form-control" ngModel required>
+                <option value="">Sélectionner...</option>
+                <option value="1">1 - Facile</option>
+                <option value="2">2 - Moyenne</option>
+                <option value="3">3 - Difficile</option>
+              </select>
+              @if (examenFormDifficulteError) {
+                <div class="text-danger small">La difficulté doit être comprise entre 1 et 3.</div>
+              }
+            </div>
+          </div>
+          <button type="submit" class="btn btn-primary">Ajouter un examen</button>
+        </form>
+      </div>
+    </div>
+
+    @if (erreur()) {
+      <div class="alert alert-danger mt-3" role="alert">{{ erreur() }}</div>
+    }
+    @if (success()) {
+      <div class="alert alert-success mt-3" role="alert">{{ success() }}</div>
+    }
+
+    <!-- Liste des examens -->
+    @if (examensEtudiant().length > 0) {
+      <div class="card">
+        <div class="card-header">Ma liste d'examens</div>
+        <div class="card-body">
+          <table class="table table-bordered">
+            <thead>
+              <tr>
+                <th>Matière</th>
+                <th>Date</th>
+                <th>Difficulté</th>
+              </tr>
+            </thead>
+            <tbody>
+              @for (examen of examensEtudiant(); track examen.id) {
+                <tr>
+                  <td>{{ examen.matiere }}</td>
+                  <td>{{ examen.date | date:'dd/MM/yyyy' }}</td>
+                  <td>
+                    @switch (examen.difficulte) {
+                      @case (1) { <span class="badge bg-success">1 - Facile</span> }
+                      @case (2) { <span class="badge bg-warning text-dark">2 - Moyenne</span> }
+                      @case (3) { <span class="badge bg-danger">3 - Difficile</span> }
+                    }
+                  </td>
+                </tr>
+              }
+            </tbody>
+          </table>
+        </div>
+      </div>
+    } @else {
+      <div class="alert alert-info">
+        Aucun examen enregistré. Ajoutez votre premier examen ci-dessus.
+      </div>
+    }
+  </div>
+</section>

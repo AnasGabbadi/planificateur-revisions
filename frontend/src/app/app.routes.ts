@@ -26,4 +26,10 @@ export const routes: Routes = [
     canActivate: [authGuard],
     loadComponent: () => import('./features/auth/mon-espace').then((m) => m.MonEspace),
   },
+  {
+    path: 'examens',
+    title: 'Mes examens',
+    canActivate: [authGuard],
+    loadComponent: () => import('./core/examens/examens').then((m) => m.Examens),
+  },
 ];
